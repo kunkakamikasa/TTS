@@ -1,0 +1,77 @@
+接口文档地址
+https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html
+
+以下是请求示例
+$MUREKA_API_KEY=op_z53inimjsd9n1sv00xtxz5pvrogeipnpc
+curl https://api.mureka.ai/v1/song/generate \
+  -H "Authorization: Bearer $MUREKA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "lyrics": "[Verse]\nIn the stormy night, I wander alone Hoping for a moment, just to find some bliss",
+    "model": "auto",
+    "prompt": "r&b, slow, passionate, male vocal"
+  }'
+返回任务结果
+{
+    "id": "string",
+    "created_at": 0,
+    "finished_at": 0,
+    "model": "string",
+    "status": "string",
+    "failed_reason": "string",
+    "choices": [
+        {
+            "index": 0,
+            "id": "string",
+            "url": "string",
+            "flac_url": "string",
+            "wav_url": "string",
+            "stream_url": "string",
+            "duration": 0
+        }
+    ]
+}
+
+查询任务请求接口
+  curl https://api.mureka.ai/v1/song/query/{task_id}} -H "Authorization: Bearer $MUREKA_API_KEY"
+返回结果
+{
+    "id": "string",
+    "created_at": 0,
+    "finished_at": 0,
+    "model": "string",
+    "status": "string",
+    "failed_reason": "string",
+    "choices": [
+        {
+            "index": 0,
+            "id": "string",
+            "url": "string",
+            "flac_url": "string",
+            "wav_url": "string",
+            "stream_url": "string",
+            "duration": 0,
+            "lyrics_sections": [
+                {
+                    "section_type": "string",
+                    "start": 0,
+                    "end": 0,
+                    "lines": [
+                        {
+                            "start": 0,
+                            "end": 0,
+                            "text": "string",
+                            "words": [
+                                {
+                                    "start": 0,
+                                    "end": 0,
+                                    "text": "string"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
